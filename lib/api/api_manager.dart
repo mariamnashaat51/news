@@ -10,11 +10,15 @@ class ApiManager {
   /*
 https://newsapi.org/v2/top-headlines/sources?apiKey=83892a706af24518b3ebaf0ed0cbc0af
 */
-  static Future<SourceResponse> getSources({required String categoryId}) async {
+  static Future<SourceResponse> getSources({
+    required String categoryId,
+    required String language,
+  }) async {
     try {
       Uri url = Uri.https(ApiConstants.baseUrl, ApiEndPoints.sourceApi, {
         'apiKey': ApiConstants.apiKey,
         'category': categoryId,
+        'language': language,
       });
       var response = await http.get(url);
       var responseBody = response.body;
@@ -38,6 +42,7 @@ https://newsapi.org/v2/top-headlines/sources?apiKey=83892a706af24518b3ebaf0ed0cb
 
   static Future<NewsResponse> getNewsBySourceId({
     required String sourceId,
+    required String language,
     String? query,
     int page = 1,
     int pageSize = 20,
@@ -45,6 +50,7 @@ https://newsapi.org/v2/top-headlines/sources?apiKey=83892a706af24518b3ebaf0ed0cb
     try {
       Uri url = Uri.https(ApiConstants.baseUrl, ApiEndPoints.newsApi, {
         'sources': sourceId,
+        'language': language,
         if (query != null && query.trim().isNotEmpty) ...{
           'q': query.trim().toLowerCase(),
         },

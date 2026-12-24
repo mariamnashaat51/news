@@ -111,12 +111,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 onChanged: (value) {
                   setState(() {
-                    searchQuery = value.trim().toLowerCase();
+                    searchQuery = value.trim();
 
                     if (searchQuery.isNotEmpty) {
                       searchFuture = ApiManager.getNewsBySourceId(
                         query: searchQuery,
-                        sourceId: '',
+                        sourceId: selectedSourceId ?? '',
+                        language: Localizations.localeOf(context).languageCode,
                       );
                     } else {
                       searchFuture = null;
@@ -182,6 +183,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 searchFuture = ApiManager.getNewsBySourceId(
                   query: searchQuery,
                   sourceId: selectedSourceId ?? '',
+                  language: Localizations.localeOf(context).languageCode,
                 );
               });
             },
