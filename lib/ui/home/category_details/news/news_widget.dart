@@ -51,7 +51,6 @@ class _NewsWidgetState extends State<NewsWidget>
 
   // Get selected language and reload news when it changes
   @override
-  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
 
