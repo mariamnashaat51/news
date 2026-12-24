@@ -30,7 +30,7 @@ class _CategoryDetailsState extends State<CategoryDetails> {
   void didChangeDependencies() {
     super.didChangeDependencies();
 
-    final language = Provider.of<AppLanguageProvider>(context).appLanguage;
+    final language = context.watch<AppLanguageProvider>().appLanguage;
 
     if (currentLanguage != language) {
       currentLanguage = language;

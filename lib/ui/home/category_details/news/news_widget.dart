@@ -95,6 +95,9 @@ class _NewsWidgetState extends State<NewsWidget>
 
   // Get news
   Future<List<News>> getNews() async {
+    print('Language: $currentLanguage');
+    print('Source ID: ${widget.source.id}');
+
     final response = await ApiManager.getNewsBySourceId(
       sourceId: widget.source.id ?? '',
       language: currentLanguage ?? 'en',
