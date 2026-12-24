@@ -51,10 +51,11 @@ class _NewsWidgetState extends State<NewsWidget>
 
   // Get selected language and reload news when it changes
   @override
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
 
-    final language = context.read<AppLanguageProvider>().appLanguage;
+    final language = context.watch<AppLanguageProvider>().appLanguage;
 
     if (currentLanguage != language) {
       currentLanguage = language;
@@ -239,7 +240,7 @@ class _NewsWidgetState extends State<NewsWidget>
                   );
                 },
                 itemCount: newsList.length + 1,
-        );
+              );
       },
     );
   }
