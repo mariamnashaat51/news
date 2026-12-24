@@ -7,6 +7,7 @@ import 'package:news/models/news/news_response.dart';
 import 'package:news/models/source/Source_response.dart';
 
 class ApiManager {
+
   /*
 https://newsapi.org/v2/top-headlines/sources?apiKey=83892a706af24518b3ebaf0ed0cbc0af
 */
@@ -35,7 +36,6 @@ https://newsapi.org/v2/top-headlines/sources?apiKey=83892a706af24518b3ebaf0ed0cb
   /*
   https://newsapi.org/v2/everything?q=bitcoin&apiKey=83892a706af24518b3ebaf0ed0cbc0af
    */
-
   static Future<NewsResponse> getNewsBySourceId({
     required String sourceId,
     String? query,
@@ -44,11 +44,11 @@ https://newsapi.org/v2/top-headlines/sources?apiKey=83892a706af24518b3ebaf0ed0cb
   }) async {
     try {
       Uri url = Uri.https(ApiConstants.baseUrl, ApiEndPoints.newsApi, {
+        'apiKey': ApiConstants.apiKey,
         'sources': sourceId,
         if (query != null && query.trim().isNotEmpty) ...{
           'q': query.trim().toLowerCase(),
         },
-        'apiKey': ApiConstants.apiKey,
         'page': page.toString(),
         'pageSize': pageSize.toString(),
       });

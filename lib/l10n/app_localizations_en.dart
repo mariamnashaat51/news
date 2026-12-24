@@ -73,7 +73,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unknown => 'Unknown';
 
   @override
-  String get by => 'By';
+  String get by => 'By: ';
 
   @override
   String get no_news_found => '⚠ No News Found';
