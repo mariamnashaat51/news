@@ -20,7 +20,7 @@ class SplashScreen extends StatelessWidget {
           children: [
             Expanded(
               child: ZoomIn(
-                duration: Duration(seconds: 2),
+                duration: Duration(seconds: 3),
                 child: Image.asset(
                   appThemeProvider.isDark
                       ? AppAssets.logoInDark

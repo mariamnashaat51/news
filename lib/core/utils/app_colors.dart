@@ -9,4 +9,5 @@ class AppColors {
   static final Color grayLightColor = const Color(0xFFFFFFFF)
       .withValues(alpha: 0.5);
   static const Color grayColor = Color(0xFFA0A0A0);
+  static const Color redColor = Colors.red;
 }

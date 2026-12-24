@@ -50,15 +50,23 @@ class AppStyles {
     fontWeight: FontWeight.w500,
     color: AppColors.blackColor,
   );
+
   static TextStyle bold24Black = GoogleFonts.inter(
     fontSize: 24,
     fontWeight: FontWeight.w700,
     color: AppColors.blackColor,
   );
+
   static TextStyle bold16Black = GoogleFonts.inter(
     fontSize: 16,
     fontWeight: FontWeight.w700,
     color: AppColors.blackColor,
+  );
+
+  static TextStyle bold20Red = GoogleFonts.inter(
+    fontSize: 20,
+    fontWeight: FontWeight.w700,
+    color: AppColors.redColor,
   );
 
   static TextStyle medium12Gray = GoogleFonts.inter(
