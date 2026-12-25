@@ -59,6 +59,7 @@ class LanguageConfigItem extends StatelessWidget {
             onChanged: (value) {
               if (value != null) {
                 appLanguageProvider.changeLanguage(value);
+                Navigator.of(context).pop();
               }
             },
           ),

@@ -21,6 +21,7 @@ https://newsapi.org/v2/top-headlines/sources?apiKey=83892a706af24518b3ebaf0ed0cb
         'language': language,
       });
       var response = await http.get(url);
+
       var responseBody = response.body;
 
       /// String
@@ -49,18 +50,15 @@ https://newsapi.org/v2/top-headlines/sources?apiKey=83892a706af24518b3ebaf0ed0cb
   }) async {
     try {
       Uri url = Uri.https(ApiConstants.baseUrl, ApiEndPoints.newsApi, {
-        'sources': sourceId,
+        if (sourceId.trim().isNotEmpty) 'sources': sourceId,
         'language': language,
-        if (query != null && query.trim().isNotEmpty) ...{
-          'q': query.trim().toLowerCase(),
-        },
+        if (query != null && query.trim().isNotEmpty) 'q': query.trim(),
         'apiKey': ApiConstants.apiKey,
         'page': page.toString(),
         'pageSize': pageSize.toString(),
       });
 
       var response = await http.get(url);
-
       if (response.statusCode == 200) {
         var json = jsonDecode(response.body);
         return NewsResponse.fromJson(json);

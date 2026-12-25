@@ -116,7 +116,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     if (searchQuery.isNotEmpty) {
                       searchFuture = ApiManager.getNewsBySourceId(
                         query: searchQuery,
-                        sourceId: selectedSourceId ?? '',
+                        sourceId: '',
                         language: Localizations.localeOf(context).languageCode,
                       );
                     } else {
@@ -182,8 +182,8 @@ class _HomeScreenState extends State<HomeScreen> {
               setState(() {
                 searchFuture = ApiManager.getNewsBySourceId(
                   query: searchQuery,
-                  sourceId: selectedSourceId ?? '',
-                  language: Localizations.localeOf(context).languageCode,
+                  sourceId: '',
+                  language: 'en',
                 );
               });
             },
